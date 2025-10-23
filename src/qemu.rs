@@ -265,9 +265,10 @@ fn kvm_args<'a>(arch: &str, kvm_cpu_args: &'a str) -> Vec<&'a str> {
     } else {
         args.push("-cpu");
         match arch {
-            "aarch64" | "s390x" => {
-                args.push("max");
+            "aarch64" => {
+                args.push("max,lpa2=off");
             }
+            "s390x" => args.push("max"),
             "riscv64" => {
                 args.push("rv64,sscofpmf=true");
             }
